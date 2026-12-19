@@ -10,6 +10,7 @@ const NAV = [
   { href: "/map", label: "地図で探す" },
   { href: "/estimate", label: "推定価格" },
   { href: "/tax", label: "税金・諸費用" },
+  { href: "/invest", label: "投資する" },
   { href: "/live", label: "住む" },
   { href: "/learn", label: "学ぶ" },
 ] as const;

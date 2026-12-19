@@ -2,7 +2,7 @@
 
 export const PILLARS = [
   { id: "live", href: "/live", title: "住む", desc: "借りる・買う人の家賃相場、免許チェック、費用の入口。", status: "公開中" },
-  { id: "invest", href: null, title: "投資する", desc: "利回り計算、事業者の許可対照・処分ウォッチ、J-REIT横断。", status: "準備中（第2弾）" },
+  { id: "invest", href: "/invest", title: "投資する", desc: "利回りとローン返済後のキャッシュフローの試算。免許・処分情報の確認方法、J-REIT横断は今後追加。", status: "一部公開中" },
   { id: "hold", href: null, title: "保有・管理", desc: "貸す人・大家の保有物件台帳、分配金記録、期限リマインダー。", status: "準備中（第3弾・ログイン）" },
   { id: "learn", href: "/learn", title: "学ぶ", desc: "データの読み方の解説3本と、不動産用語辞典。購入・税制・投資の解説は順次追加。", status: "公開中" },
 ] as const;

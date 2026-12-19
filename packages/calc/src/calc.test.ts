@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcEstimate, calcTax, calcTaxRange, calcYield, loanMonthlyYen, positionInRange } from "./index";
+import { calcEstimate, calcInvestment, calcTax, calcTaxRange, calcYield, loanMonthlyYen, positionInRange } from "./index";
 
 describe("loanMonthlyYen", () => {
   it("handles zero rate", () => {
@@ -66,6 +66,36 @@ describe("calcYield", () => {
       repairMonthlyMan: 10, propertyTaxMan: 0, taxRate: 0.3,
     });
     expect(r.cashFlowAfterTaxMan).toBe(r.cashFlowMan);
+  });
+});
+
+describe("calcInvestment", () => {
+  const base = {
+    priceMan: 5000, monthlyRentMan: 25, vacancy: 0.1, mgmtRate: 0.05,
+    repairMonthlyMan: 1, propertyTaxMan: 12, loanMan: 0, rate: 0.015, years: 30,
+  };
+  it("computes yields without a loan", () => {
+    const r = calcInvestment(base);
+    expect(r.grossPct).toBeCloseTo(6);
+    // 収入 300×0.9=270、経費 270×0.05+12+12=37.5、NOI 232.5
+    expect(r.noiMan).toBeCloseTo(232.5);
+    expect(r.netPct).toBeCloseTo(4.65);
+    expect(r.annualDebtMan).toBe(0);
+    expect(r.dscr).toBeNull();
+    expect(r.cashFlowMan).toBeCloseTo(232.5);
+  });
+  it("subtracts loan repayment from cash flow", () => {
+    const r = calcInvestment({ ...base, loanMan: 4000 });
+    const debt = (loanMonthlyYen(40_000_000, 0.015, 30) * 12) / 10_000;
+    expect(r.annualDebtMan).toBeCloseTo(debt);
+    expect(r.cashFlowMan).toBeCloseTo(232.5 - debt);
+    expect(r.equityMan).toBe(1000);
+    expect(r.dscr).toBeCloseTo(232.5 / debt);
+  });
+  it("clamps the loan to the price and handles zero equity", () => {
+    const r = calcInvestment({ ...base, loanMan: 9999 });
+    expect(r.loanMan).toBe(5000);
+    expect(r.equityYieldPct).toBeNull();
   });
 });
 
