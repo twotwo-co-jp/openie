@@ -200,3 +200,10 @@
     }
   }
 }
+
+/* 地図タイルは明るい色なので、ダークモードでは明度を落として反転する。ピン（DOM）には影響しない。 */
+@media (prefers-color-scheme: dark) {
+  .map-box canvas {
+    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
+  }
+}

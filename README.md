@@ -14,7 +14,7 @@
 | 期 | 内容 | 性质 |
 |---|---|---|
 | 第1期（当前） | エリア相場・推定価格・税金費用・住む・学ぶ | 纯静态，无运行时数据库 |
-| 第2期 | 地図で探す、投資する | 外部数据、人工核验、合规审查 |
+| 第2期 | 地図で探す（已做：`/map`）、投资する（未做） | 外部数据、人工核验、合规审查 |
 | 第3期 | 保有・管理 | 需要登录 + Postgres + 隐私方案 |
 
 ## 当前状态
@@ -26,6 +26,10 @@
 - `apps/web` — Next.js 16（App Router，全静态），Tailwind 4，ui-sdk
 - `packages/calc` — 贷款・税费・利回り・推定价格的纯计算（含测试）
 - `packages/data` — 数据类型与 `AreaRepository`
+
+### 地图（`/map`）
+
+MapLibre GL + 国土地理院淡色地图瓦片（需标注出典「国土地理院」）。MapLibre 的 worker 文件由 `apps/web/scripts/copy-maplibre-worker.mjs` 在 `dev`/`build` 前复制到 `public/maplibre/`（已 gitignore），不要手工提交。各エリア的 `lat/lng` 是最近车站的大致位置（3位小数），不代表エリア范围。浏览器会直接向国土地理院请求瓦片，隐私政策已写明。
 
 ## 命令
 

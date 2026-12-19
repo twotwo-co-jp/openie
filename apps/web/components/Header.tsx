@@ -7,6 +7,7 @@ import { wrap } from "./ui";
 const NAV = [
   { href: "/", label: "ホーム" },
   { href: "/area", label: "エリア相場" },
+  { href: "/map", label: "地図で探す" },
   { href: "/estimate", label: "推定価格" },
   { href: "/tax", label: "税金・諸費用" },
   { href: "/live", label: "住む" },

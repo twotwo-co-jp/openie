@@ -15,6 +15,9 @@ export interface Area {
   rent: [number, number, number];
   /** ㎡単価の四半期推移（万円/㎡） */
   trend: number[];
+  /** 最寄り駅のおおよその位置（地図表示用。小数第3位まで） */
+  lat: number;
+  lng: number;
   note: string;
 }
 

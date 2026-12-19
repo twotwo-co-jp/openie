@@ -9,3 +9,4 @@ dist/
 *.pem
 *.tsbuildinfo
 next-env.d.ts
+apps/web/public/maplibre/
