@@ -19,8 +19,8 @@ export default async function HomePage() {
       <section className="pb-[clamp(32px,5vw,52px)] pt-[clamp(36px,7vw,72px)]">
         <p className="text-xs font-bold tracking-[.14em] text-primary">不動産データ公開プラットフォーム</p>
         <h1 className="mb-4 mt-3.5 text-[clamp(36px,6.4vw,64px)] font-bold leading-tight tracking-tight">
-          <span className="inline-block">不動産データを、</span>
-          <span className="inline-block">ひらく。</span>
+          <span className="inline-block">不動産を、</span>
+          <span className="inline-block">もっと透明に</span>
         </h1>
         <p className="max-w-[38em] text-base text-muted-foreground">
           成約価格・相場・推定価格・税金まで、出典と時点つきで誰でも見られる形に。物件の掲載・媒介はしません。

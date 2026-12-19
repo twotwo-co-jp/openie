@@ -8,7 +8,7 @@ import { GTM_ID } from "@/lib/analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Open家（オープンイエ）— 不動産データを、ひらく。", template: "%s | Open家" },
+  title: { default: "Open家（オープンイエ）— 不動産を、もっと透明に", template: "%s | Open家" },
   description: "成約・取引価格、相場、推定価格、税金まで。出典と時点つきで誰でも見られる不動産データ公開プラットフォーム。",
 };
 

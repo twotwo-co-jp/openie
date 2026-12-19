@@ -9,7 +9,7 @@ export async function Footer() {
     <footer className="mt-[72px] border-t border-border pb-10 pt-5">
       <div className={`${wrap} grid gap-6 text-xs leading-[1.75] text-muted-foreground md:grid-cols-3`}>
         <p>
-          <b className="text-muted-foreground">Open家（オープンイエ）</b> — 不動産データを、ひらく。
+          <b className="text-muted-foreground">Open家（オープンイエ）</b> — 不動産を、もっと透明に
           {meta.isSample && "現在は開発中で、掲載の数値はすべて架空のサンプルです（実データ未接続）。"}
         </p>
         {meta.isSample ? (
