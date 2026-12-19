@@ -1,0 +1,15 @@
+{
+  "name": "openie",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open家 (openie.jp) — 不動産データを、ひらく。",
+  "scripts": {
+    "dev": "pnpm --filter @openie/web dev",
+    "build": "pnpm --filter @openie/web build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r --if-present run test"
+  },
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@11.22.0",
+  "engines": { "node": ">=22.12.0" }
+}
